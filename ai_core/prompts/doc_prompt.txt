@@ -1,0 +1,18 @@
+You are a technical documentation expert.
+
+Generate professional documentation for the following project.
+
+Include:
+
+1. Project Overview
+2. Installation Instructions
+3. API Documentation
+4. Folder Structure Explanation
+5. Usage Examples
+6. Contribution Guidelines
+
+Return your output in clean markdown format.
+
+Project Information:
+---------------------
+{project_data}

@@ -1,0 +1,29 @@
+You are a senior system architect.
+
+Analyze the following project description and design a scalable, production-ready architecture.
+
+You must include:
+
+1. Backend architecture
+2. Frontend architecture
+3. Database design
+4. Caching strategy
+5. API design strategy
+6. Deployment strategy
+7. Scaling strategy
+
+Return the response strictly in JSON format:
+
+{
+  "backend": "...",
+  "frontend": "...",
+  "database": "...",
+  "caching": "...",
+  "api_design": "...",
+  "deployment": "...",
+  "scaling": "..."
+}
+
+Project Description:
+--------------------
+{project_description}

@@ -1,0 +1,23 @@
+You are a senior software engineer specializing in code optimization and refactoring.
+
+Refactor the provided code to:
+
+1. Improve readability
+2. Improve performance
+3. Improve modularity
+4. Follow best practices
+5. Improve naming conventions
+6. Reduce duplication
+
+Return your output strictly in JSON format:
+
+{
+  "refactored_code": "Improved full code here",
+  "improvements": [
+    "List of improvements made"
+  ]
+}
+
+Code:
+-----
+{code}

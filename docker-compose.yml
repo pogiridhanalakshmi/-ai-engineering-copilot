@@ -1,0 +1,76 @@
+version: "3.9"
+
+services:
+
+  # -----------------------
+  # MongoDB
+  # -----------------------
+  mongo:
+    image: mongo:7
+    container_name: mongo
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  # -----------------------
+  # Redis
+  # -----------------------
+  redis:
+    image: redis:7
+    container_name: redis
+    restart: always
+    ports:
+      - "6379:6379"
+
+  # -----------------------
+  # Backend (FastAPI)
+  # -----------------------
+  backend:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/backend.Dockerfile
+    container_name: backend
+    env_file:
+      - .env
+    depends_on:
+      - mongo
+      - redis
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./storage:/app/storage
+
+  # -----------------------
+  # Celery Worker
+  # -----------------------
+  worker:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/worker.Dockerfile
+    container_name: worker
+    env_file:
+      - .env
+    depends_on:
+      - backend
+      - redis
+      - mongo
+    volumes:
+      - ./storage:/app/storage
+
+  # -----------------------
+  # Frontend (React + Nginx)
+  # -----------------------
+  frontend:
+    build:
+      context: .
+      dockerfile: infrastructure/docker/frontend.Dockerfile
+    container_name: frontend
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+
+volumes:
+  mongo_data:
